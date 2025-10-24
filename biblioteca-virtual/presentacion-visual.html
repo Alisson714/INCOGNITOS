@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca Virtual Ecuador 2025 - Presentación Visual</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --secondary-green: #34d399;
+            --accent-blue: #3b82f6;
+            --light-cream: #fefefe;
+            --soft-gray: #f8fafc;
+            --text-dark: #1e293b;
+            --text-medium: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            padding: 4rem 0;
+            border-bottom: 3px solid var(--primary-green);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            font-weight: 400;
+        }
+
+        .module-card {
+            background: var(--light-cream);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-green);
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .diagram-section {
+            background: var(--soft-gray);
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .diagram-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .diagram-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .diagram-title i {
+            margin-right: 0.5rem;
+        }
+
+        .diagram-description {
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .tech-stack {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: white;
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-highlight {
+            background: white;
+            border-left: 4px solid var(--primary-green);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        .stats-section {
+            background: var(--soft-gray);
+            padding: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        .footer-section {
+            background: var(--text-dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .mermaid-container {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .code-example {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-green);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--primary-green);
+            border-radius: 50%;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            color: var(--text-medium);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .module-card {
+                padding: 1.5rem;
+            }
+
+            .diagram-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Logo -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    📚 Biblioteca Virtual Ecuador 2025
+                </div>
+                <div class="subtitle">
+                    Sistema de Gestión de Biblioteca Digital Moderna
+                </div>
+            </div>
+
+            <div class="row text-center">
+                <div class="col-lg-8 mx-auto">
+                    <p class="lead">
+                        Una plataforma integral para la gestión eficiente de bibliotecas digitales,
+                        desarrollada con las mejores prácticas de arquitectura de software y diseño moderno.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Modules Section -->
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-success">Módulos Principales</h2>
+                <p class="lead text-muted">Funcionalidades core del sistema organizadas por dominio</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="module-card text-center">
+                    <div class="module-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="module-title">📚 Gestión de Libros</h3>
+                    <p>
+                        Catálogo completo con metadatos detallados, búsqueda avanzada,
+                        inventario en tiempo real y gestión de categorías.
+                    </p>
+                    <ul class="list-unstyled text-start mt-3">
+                        <li><i class="fas fa-check text-success me-2"></i>Catálogo digital</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Búsqueda inteligente</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Control de inventario</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="module-card text-center">
+                    <div class="module-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="module-title">👤 Gestión de Usuarios</h3>
+                    <p>
+                        Administración completa de miembros, bibliotecarios y administradores
+                        con roles y permisos definidos.
+                    </p>
+                    <ul class="list-unstyled text-start mt-3">
+                        <li><i class="fas fa-check text-success me-2"></i>Registro y autenticación</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Control de roles</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Historial de actividad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="module-card text-center">
+                    <div class="module-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="module-title">🔄 Sistema de Préstamos</h3>
+                    <p>
+                        Gestión completa del ciclo de préstamo con recordatorios automáticos,
+                        cálculo de multas y seguimiento en tiempo real.
+                    </p>
+                    <ul class="list-unstyled text-start mt-3">
+                        <li><i class="fas fa-check text-success me-2"></i>Préstamo y devolución</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Recordatorios automáticos</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Cálculo de penalizaciones</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Diagrams Section -->
+    <section class="diagram-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-success">Arquitectura del Sistema</h2>
+                    <p class="lead text-muted">Diagramas C4 para entender la estructura completa</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="diagram-card">
+                        <h3 class="diagram-title">
+                            <i class="fas fa-sitemap"></i>C1: Sistema General
+                        </h3>
+                        <p class="diagram-description">
+                            Vista de alto nivel que muestra el sistema completo con sus componentes principales
+                            y relaciones con sistemas externos.
+                        </p>
+                        <div class="mermaid-container">
+                            <pre>
+graph TB
+    A[🌐 Web Application<br/>ASP.NET Core MVC]
+    B[🔗 API Layer<br/>RESTful APIs]
+    C[🔐 Authentication<br/>ASP.NET Identity + JWT]
+    D[⚙️ Business Logic Layer]
+    E[💾 Data Access Layer]
+    F[(🐘 PostgreSQL Database)]
+
+    A --> B
+    B --> C
+    B --> D
+    D --> E
+    E --> F
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="diagram-card">
+                        <h3 class="diagram-title">
+                            <i class="fas fa-cogs"></i>C2: Subsistemas
+                        </h3>
+                        <p class="diagram-description">
+                            Desglose de los subsistemas principales: Gestión de Usuarios, Libros y Préstamos,
+                            con sus componentes y responsabilidades específicas.
+                        </p>
+                        <div class="mermaid-container">
+                            <pre>
+graph TB
+    U[👥 Gestión de Usuarios]
+    B[📚 Gestión de Libros]
+    L[🔄 Gestión de Préstamos]
+    A[🔐 Autenticación]
+    R[📈 Reportes]
+
+    U --> DB[(Base de Datos)]
+    B --> DB
+    L --> DB
+    R --> DB
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="diagram-card">
+                        <h3 class="diagram-title">
+                            <i class="fas fa-puzzle-piece"></i>C3: Componentes
+                        </h3>
+                        <p class="diagram-description">
+                            Vista detallada de los componentes individuales: Controladores, Servicios y Repositorios
+                            con sus interacciones y dependencias.
+                        </p>
+                        <div class="mermaid-container">
+                            <pre>
+graph TB
+    C[🎮 Controllers]
+    S[🔧 Services]
+    R[💾 Repositories]
+    DB[(🐘 PostgreSQL)]
+
+    C --> S
+    S --> R
+    R --> DB
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="diagram-card">
+                        <h3 class="diagram-title">
+                            <i class="fas fa-code"></i>Código y Modelos
+                        </h3>
+                        <p class="diagram-description">
+                            Estructura de código con modelos de datos, interfaces y implementaciones
+                            siguiendo principios SOLID y Clean Architecture.
+                        </p>
+                        <div class="code-example">
+public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public string Author { get; set; }
+    public string ISBN { get; set; }
+    public bool IsAvailable { get; set; }
+}
+
+public interface IBookRepository
+{
+    Task<Book> GetByIdAsync(int id);
+    Task<IEnumerable<Book>> GetAllAsync();
+    Task AddAsync(Book book);
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold">Stack Tecnológico</h2>
+                    <p class="lead">Tecnologías modernas para máxima escalabilidad y mantenibilidad</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <h5>ASP.NET Core</h5>
+                        <small>Framework Backend</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h5>PostgreSQL</h5>
+                        <small>Base de Datos</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h5>Entity Framework</h5>
+                        <small>ORM</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>JWT</h5>
+                        <small>Autenticación</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fab fa-docker"></i>
+                        </div>
+                        <h5>Docker</h5>
+                        <small>Contenedor</small>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h5>Azure</h5>
+                        <small>Cloud</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-success">Características Destacadas</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="feature-highlight">
+                    <h4><i class="fas fa-search text-success me-2"></i>Búsqueda Inteligente</h4>
+                    <p>Algoritmos de búsqueda avanzados que permiten encontrar libros por título, autor, ISBN o palabras clave con resultados instantáneos.</p>
+                </div>
+
+                <div class="feature-highlight">
+                    <h4><i class="fas fa-mobile-alt text-success me-2"></i>Diseño Responsive</h4>
+                    <p>Interfaz adaptativa que funciona perfectamente en desktop, tablet y dispositivos móviles con experiencia nativa.</p>
+                </div>
+
+                <div class="feature-highlight">
+                    <h4><i class="fas fa-lock text-success me-2"></i>Seguridad Avanzada</h4>
+                    <p>Autenticación robusta con JWT, encriptación de datos sensibles y control de acceso basado en roles.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="feature-highlight">
+                    <h4><i class="fas fa-chart-line text-success me-2"></i>Reportes y Analytics</h4>
+                    <p>Dashboard completo con estadísticas en tiempo real, reportes personalizados y análisis de tendencias.</p>
+                </div>
+
+                <div class="feature-highlight">
+                    <h4><i class="fas fa-clock text-success me-2"></i>Automatización</h4>
+                    <p>Recordatorios automáticos de vencimiento, cálculo inteligente de multas y notificaciones push.</p>
+                </div>
+
+                <div class="feature-highlight">
+                    <h4><i class="fas fa-plug text-success me-2"></i>APIs Abiertas</h4>
+                    <p>RESTful APIs documentadas para integración con otros sistemas y desarrollo de aplicaciones móviles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Timeline -->
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-success">Cronograma de Desarrollo</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Fase 1: Arquitectura y Diseño</h4>
+                        <div class="timeline-content">
+                            Definición de requisitos, diagramas C4, decisiones de arquitectura (ADRs) y diseño de interfaz.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Fase 2: Desarrollo Backend</h4>
+                        <div class="timeline-content">
+                            Implementación de modelos, repositorios, servicios y APIs RESTful con ASP.NET Core.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Fase 3: Desarrollo Frontend</h4>
+                        <div class="timeline-content">
+                            Creación de interfaces responsive, integración con APIs y implementación de funcionalidades interactivas.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Fase 4: Testing y QA</h4>
+                        <div class="timeline-content">
+                            Pruebas unitarias, integración, seguridad y validación de usabilidad con usuarios finales.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Fase 5: Despliegue y Monitoreo</h4>
+                        <div class="timeline-content">
+                            Configuración de CI/CD, despliegue en Azure, monitoreo con Application Insights.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-success">Métricas del Proyecto</h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Decisiones de Arquitectura</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Diagramas C4</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Tecnologías Integradas</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Arquitectura Documentada</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="mb-3">📚 Biblioteca Virtual Ecuador 2025</h3>
+                    <p class="mb-3">
+                        Proyecto desarrollado siguiendo las mejores prácticas de arquitectura de software,
+                        con énfasis en escalabilidad, mantenibilidad y experiencia de usuario.
+                    </p>
+                    <div class="mb-3">
+                        <i class="fas fa-code me-2"></i>Desarrollado con ASP.NET Core MVC
+                        <span class="mx-3">|</span>
+                        <i class="fas fa-database me-2"></i>PostgreSQL
+                        <span class="mx-3">|</span>
+                        <i class="fas fa-cloud me-2"></i>Azure Cloud
+                    </div>
+                    <p class="mb-0">
+                        <small>&copy; 2025 Biblioteca Virtual Ecuador. Todos los derechos reservados.</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mermaid for diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+</html>
